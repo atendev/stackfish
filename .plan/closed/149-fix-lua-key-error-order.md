@@ -23,4 +23,4 @@ Build fixes 1 and 2 from "Audit the remaining order leaks": make the Lua key che
 
 ## Resolution
 
-<Filled in at close.>
+`reject_unknown_keys`, the reanimation entry options and the `Game.ChooseN` opts check now collect every bad key, sort the names by bytes, and name them all: `has unknown key 'x'` for one key and `has unknown keys 'a', 'b'` for more. A non-string key is named by its integer text or as `<type>`, the same way on the Rust and Lua sides. In `decode_entry_options`, bad keys are reported before a bad `control` value. Tests in `strict_lua_validation.rs` run each case in 32 fresh runtimes and assert one message. With the sorts disabled, they fail on "messages differ". `clippy.toml` also refuses `HashSet` union, difference, intersection, symmetric_difference and `extract_if` on both hash types. A probe confirmed all six paths on 1.98.0, and one test `union` in `seat_visibility.rs` became `extend`. The iteration order rule is in `docs/lua/card-script-basics.md`, with lines in `LUA_API.md` and `DESIGN.md`. The hash-seed TODO at `runtime.rs:48` stays. CI passed on 0891bbd. Report: `.plan/assets/149-fix-lua-key-error-order-report.md`.
